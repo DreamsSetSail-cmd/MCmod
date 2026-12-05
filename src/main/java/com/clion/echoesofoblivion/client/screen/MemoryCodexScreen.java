@@ -39,6 +39,8 @@ public class MemoryCodexScreen extends Screen {
     private String emptyTitleText;
     private String emptyBodyText;
     private String hintText;
+    /** v3.2.0：提示玩家 TAB 可以切到档案。 */
+    private String tabHintText;
 
     /** 一段记忆在列表中的渲染信息。 */
     private record Row(MemoryEntry entry, int index, boolean collected, boolean resonant,
@@ -56,6 +58,7 @@ public class MemoryCodexScreen extends Screen {
         this.emptyTitleText = Component.translatable("screen.echoesofoblivion.codex.empty_title").getString();
         this.emptyBodyText = Component.translatable("screen.echoesofoblivion.codex.empty_body").getString();
         this.hintText = Component.translatable("screen.echoesofoblivion.codex.hint").getString();
+        this.tabHintText = Component.translatable("screen.echoesofoblivion.codex.tab_hint").getString();
 
         int y = PADDING + 26;
         for (int i = 0; i < MemoryRegistry.size(); i++) {
@@ -285,6 +288,21 @@ public class MemoryCodexScreen extends Screen {
         return result;
     }
 
+    /**
+     * TAB 切到残片档案（v3.2.0）。
+     *
+     * <p>用按键而不是按钮：这个界面是纯自绘的，它**不调用 {@code super.render}**，
+     * 因此原版的 {@code Button} 根本不会被画出来。加一个按钮需要重做渲染骨架，
+     * 而一个按键能达到同样的效果，且不破坏既有的版面。
+     */
+    @Override
+    public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
+        if (keyCode == org.lwjgl.glfw.GLFW.GLFW_KEY_TAB && minecraft != null) {
+            minecraft.setScreen(new FragmentArchiveScreen());
+            return true;
+        }
+        return super.keyPressed(keyCode, scanCode, modifiers);
+    }
     @Override
     public boolean isPauseScreen() {
         // 图鉴是「查阅」而不是「侵入」，暂停游戏是合理的

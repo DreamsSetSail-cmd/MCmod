@@ -232,5 +232,16 @@
   "block.echoesofoblivion.apparatus_core.activated": "%s chunków ucichło.",
   "block.echoesofoblivion.apparatus_core.done": "Po to je zbudowali.",
   "block.echoesofoblivion.apparatus_core.already": "Ta ziemia już była cicha.",
-  "block.echoesofoblivion.fragment_niche.silenced": "Nisza jest pusta. Nic już tu nie jest przechowywane."
+  "block.echoesofoblivion.fragment_niche.silenced": "Nisza jest pusta. Nic już tu nie jest przechowywane.",
+  "message.echoesofoblivion.reckoning.tally": "Skażone: %s. Uciszone: %s.",
+  "message.echoesofoblivion.reckoning.closing.silence": "Większość tego jest teraz cicha. Cisza nie wie, że to był wybór.",
+  "message.echoesofoblivion.reckoning.closing.infection": "Większość tego jest wciąż odbierana. Nigdy nie wybrałeś inaczej.",
+  "message.echoesofoblivion.balance.silence_leads": "Teraz cisza ma go więcej niż skażenie.",
+  "message.echoesofoblivion.balance.infection_leads": "Teraz skażenie ma go więcej niż cisza.",
+  "message.echoesofoblivion.balance.contested": "Żadna z dwóch nieobecności nie wygrywa. Obie wciąż rosną.",
+  "screen.echoesofoblivion.archive": "Archiwum",
+  "screen.echoesofoblivion.archive.progress": "%s z %s przeczytano",
+  "screen.echoesofoblivion.archive.unread": "Nieprzeczytane.",
+  "screen.echoesofoblivion.archive.hint": "Kliknij tytuł, aby przeczytać go ponownie. TAB wraca do Kodeksu Wspomnień.",
+  "screen.echoesofoblivion.codex.tab_hint": "TAB: Archiwum"
 }

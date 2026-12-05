@@ -232,5 +232,16 @@
   "block.echoesofoblivion.apparatus_core.activated": "%s 個のチャンクが静かになった。",
   "block.echoesofoblivion.apparatus_core.done": "彼らがそれを作ったのは、そのためだ。",
   "block.echoesofoblivion.apparatus_core.already": "この地面はもともと静かだった。",
-  "block.echoesofoblivion.fragment_niche.silenced": "窪みは空だ。ここにはもう何も残されていない。"
+  "block.echoesofoblivion.fragment_niche.silenced": "窪みは空だ。ここにはもう何も残されていない。",
+  "message.echoesofoblivion.reckoning.tally": "穢れ：%s。静寂：%s。",
+  "message.echoesofoblivion.reckoning.closing.silence": "いまでは大半が静かだ。その静けさは、それが選択だったことを知らない。",
+  "message.echoesofoblivion.reckoning.closing.infection": "大半はまだ取られている。あなたはほかを選ばなかった。",
+  "message.echoesofoblivion.balance.silence_leads": "いまは静寂のほうが、穢れよりも多くを占めている。",
+  "message.echoesofoblivion.balance.infection_leads": "いまは穢れのほうが、静寂よりも多くを占めている。",
+  "message.echoesofoblivion.balance.contested": "どちらの不在も勝っていない。両方とも、まだ増えている。",
+  "screen.echoesofoblivion.archive": "アーカイブ",
+  "screen.echoesofoblivion.archive.progress": "%s / %s 既読",
+  "screen.echoesofoblivion.archive.unread": "未読。",
+  "screen.echoesofoblivion.archive.hint": "タイトルをクリックすると、もう一度読める。TAB で記憶図鑑に戻る。",
+  "screen.echoesofoblivion.codex.tab_hint": "TAB：アーカイブ"
 }

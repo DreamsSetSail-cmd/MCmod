@@ -232,5 +232,16 @@
   "block.echoesofoblivion.apparatus_core.activated": "%s чанків стихло.",
   "block.echoesofoblivion.apparatus_core.done": "Для цього вони його збудували.",
   "block.echoesofoblivion.apparatus_core.already": "Ця земля вже була тихою.",
-  "block.echoesofoblivion.fragment_niche.silenced": "Ніша порожня. Тут більше нічого не зберігається."
+  "block.echoesofoblivion.fragment_niche.silenced": "Ніша порожня. Тут більше нічого не зберігається.",
+  "message.echoesofoblivion.reckoning.tally": "Заражено: %s. Заглушено: %s.",
+  "message.echoesofoblivion.reckoning.closing.silence": "Більша частина цього тепер тиха. Тиша не знає, що це був вибір.",
+  "message.echoesofoblivion.reckoning.closing.infection": "Більша частина цього досі забирається. Ти ніколи не обрав інакше.",
+  "message.echoesofoblivion.balance.silence_leads": "Тепер у тиші цього більше, ніж у псуванні.",
+  "message.echoesofoblivion.balance.infection_leads": "Тепер у псуванні цього більше, ніж у тиші.",
+  "message.echoesofoblivion.balance.contested": "Жодна з двох відсутностей не перемагає. Обидві досі ростуть.",
+  "screen.echoesofoblivion.archive": "Архів",
+  "screen.echoesofoblivion.archive.progress": "%s з %s прочитано",
+  "screen.echoesofoblivion.archive.unread": "Не прочитано.",
+  "screen.echoesofoblivion.archive.hint": "Натисни на заголовок, щоб прочитати його знову. TAB повертає до Кодексу спогадів.",
+  "screen.echoesofoblivion.codex.tab_hint": "TAB: Архів"
 }

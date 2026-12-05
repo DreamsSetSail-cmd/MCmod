@@ -232,5 +232,16 @@
   "block.echoesofoblivion.apparatus_core.activated": "%s chunks blev stille.",
   "block.echoesofoblivion.apparatus_core.done": "Det er derfor, de byggede det.",
   "block.echoesofoblivion.apparatus_core.already": "Denne grund var allerede stille.",
-  "block.echoesofoblivion.fragment_niche.silenced": "Nichen er tom. Her gemmes intet længere."
+  "block.echoesofoblivion.fragment_niche.silenced": "Nichen er tom. Her gemmes intet længere.",
+  "message.echoesofoblivion.reckoning.tally": "Fordærvet: %s. Stilnet: %s.",
+  "message.echoesofoblivion.reckoning.closing.silence": "Det meste af det er stille nu. Stilheden ved ikke, at det var et valg.",
+  "message.echoesofoblivion.reckoning.closing.infection": "Det meste af det bliver stadig taget. Du valgte aldrig andet.",
+  "message.echoesofoblivion.balance.silence_leads": "Stilheden har nu mere af det end fordærvelsen.",
+  "message.echoesofoblivion.balance.infection_leads": "Fordærvelsen har nu mere af det end stilheden.",
+  "message.echoesofoblivion.balance.contested": "Intet af de to fravær vinder. Begge vokser stadig.",
+  "screen.echoesofoblivion.archive": "Arkiv",
+  "screen.echoesofoblivion.archive.progress": "%s af %s læst",
+  "screen.echoesofoblivion.archive.unread": "Ikke læst.",
+  "screen.echoesofoblivion.archive.hint": "Klik på en titel for at læse den igen. TAB vender tilbage til Hukommelsens Kodeks.",
+  "screen.echoesofoblivion.codex.tab_hint": "TAB: Arkiv"
 }

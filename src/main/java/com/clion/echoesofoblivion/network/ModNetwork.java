@@ -4,6 +4,8 @@ import com.clion.echoesofoblivion.EchoesOfOblivionMod;
 import com.clion.echoesofoblivion.network.packets.BossAuraPacket;
 import com.clion.echoesofoblivion.network.packets.CodexRequestPacket;
 import com.clion.echoesofoblivion.network.packets.CorruptionUpdatePacket;
+import com.clion.echoesofoblivion.network.packets.FragmentReadPacket;
+import com.clion.echoesofoblivion.network.packets.FragmentSyncPacket;
 import com.clion.echoesofoblivion.network.packets.MemoryAttackPacket;
 import com.clion.echoesofoblivion.network.packets.MemoryCrystalUsePacket;
 import com.clion.echoesofoblivion.network.packets.MemorySyncPacket;
@@ -33,8 +35,8 @@ import net.minecraftforge.network.SimpleChannel;
  */
 public final class ModNetwork {
 
-    /** 协议版本：客户端与服务端必须完全一致。v2.6.0 新增静默区块同步，因此升到 3。 */
-    private static final int PROTOCOL_VERSION = 3;
+    /** 协议版本：客户端与服务端必须完全一致。v2.6.0 新增静默区块同步（3）；v3.2.0 新增残片已读同步（4）。 */
+    private static final int PROTOCOL_VERSION = 4;
 
     public static final SimpleChannel CHANNEL = ChannelBuilder
         .named(EchoesOfOblivionMod.id("main"))
@@ -113,6 +115,17 @@ public final class ModNetwork {
         CHANNEL.messageBuilder(SilenceSyncPacket.class, 11)
             .codec(SilenceSyncPacket.STREAM_CODEC)
             .consumerMainThread(SilenceSyncPacket::handle)
+            .add();
+
+        // v3.2.0：残片已读同步（C2S 报告 + S2C 位掩码）。
+        CHANNEL.messageBuilder(FragmentReadPacket.class, 12)
+            .codec(FragmentReadPacket.STREAM_CODEC)
+            .consumerMainThread(FragmentReadPacket::handle)
+            .add();
+
+        CHANNEL.messageBuilder(FragmentSyncPacket.class, 13)
+            .codec(FragmentSyncPacket.STREAM_CODEC)
+            .consumerMainThread(FragmentSyncPacket::handle)
             .add();
     }
 

@@ -232,5 +232,16 @@
   "block.echoesofoblivion.apparatus_core.activated": "%s chunks werden stil.",
   "block.echoesofoblivion.apparatus_core.done": "Daar hebben ze het voor gebouwd.",
   "block.echoesofoblivion.apparatus_core.already": "Deze grond was al stil.",
-  "block.echoesofoblivion.fragment_niche.silenced": "De nis is leeg. Hier wordt niets meer bewaard."
+  "block.echoesofoblivion.fragment_niche.silenced": "De nis is leeg. Hier wordt niets meer bewaard.",
+  "message.echoesofoblivion.reckoning.tally": "Bedorven: %s. Verstomd: %s.",
+  "message.echoesofoblivion.reckoning.closing.silence": "Het meeste ervan is nu stil. De stilte weet niet dat het een keuze was.",
+  "message.echoesofoblivion.reckoning.closing.infection": "Het meeste ervan wordt nog steeds genomen. Je hebt nooit anders gekozen.",
+  "message.echoesofoblivion.balance.silence_leads": "De stilte heeft nu meer ervan dan het bederf.",
+  "message.echoesofoblivion.balance.infection_leads": "Het bederf heeft nu meer ervan dan de stilte.",
+  "message.echoesofoblivion.balance.contested": "Geen van beide afwezigheden wint. Beide groeien nog.",
+  "screen.echoesofoblivion.archive": "Archief",
+  "screen.echoesofoblivion.archive.progress": "%s van %s gelezen",
+  "screen.echoesofoblivion.archive.unread": "Niet gelezen.",
+  "screen.echoesofoblivion.archive.hint": "Klik op een titel om die opnieuw te lezen. TAB keert terug naar de Herinneringscodex.",
+  "screen.echoesofoblivion.codex.tab_hint": "TAB: Archief"
 }

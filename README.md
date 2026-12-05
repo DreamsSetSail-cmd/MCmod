@@ -93,6 +93,24 @@ sound. It is there when you turn around.
 
 > You won, and something is smaller than it was before.
 
+**Two absences, one map** — The infection grows from where you walk; the silence grows only where you
+start an instrument. Until now they were separate systems. Now they share a map: every chunk is
+infected, silent, or neither, and the world's final shape is the **sum of the choices you made along
+the way**.
+
+When one side clearly takes the lead, the chat records it once, in a flat sentence — and then stays
+quiet for ten minutes. You get nothing for being on the right side, because there is no right side
+here. You are not fighting a war; you are deciding which absence gets to be larger.
+
+```
+Infected: 312. Silent: 48.
+Most of it is still being taken. You never chose otherwise.
+```
+
+**The archive** — Press **TAB** in the memory codex to open the fragment archive: thirteen slots,
+read ones showing their titles, unread ones showing a dim blank. Click a title to read it again.
+The archive tracks what you have **read**, not what you are carrying — fragments can be stowed in a
+chest, or refused by a niche inside a silence zone, but having read something is not reversible.
 **You can rebuild the instrument** — The ruins have always contained apparatus bases: a round platform
 with an **empty slot** in the middle. That slot was scenery for five releases. Now you can craft an
 **Apparatus Core** and start it.

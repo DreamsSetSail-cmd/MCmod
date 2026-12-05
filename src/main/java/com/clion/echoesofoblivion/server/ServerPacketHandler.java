@@ -125,6 +125,57 @@ public final class ServerPacketHandler {
             new com.clion.echoesofoblivion.network.packets.CorruptionUpdatePacket(
                 progress.corruption(), progress.corruptionRatio()),
             player);
+        // v3.2.0：已读残片的位掩码。与进度一起推，因此它天然是「完整状态」——
+        // 不需要单独的登录同步，也不会出现「进度到了但档案没到」的中间态。
+        ModNetwork.sendToPlayer(
+            new com.clion.echoesofoblivion.network.packets.FragmentSyncPacket(fragmentMask(progress)),
+            player);
+    }
+
+    /**
+     * 把已读残片折算成位掩码（v3.2.0）。
+     *
+     * <p>位序取 {@code ModItems.fragments()} 的**迭代顺序**，客户端用同一个顺序解析，
+     * 因此两端天然一致。超过 31 段时不再编码——那时应当换成集合传输，
+     * 而 13 段远没到那个规模。
+     */
+    public static int fragmentMask(PlayerProgress progress) {
+        int mask = 0;
+        int index = 0;
+        for (String id : com.clion.echoesofoblivion.item.ModItems.fragments().keySet()) {
+            if (index >= 32) {
+                break;
+            }
+            if (progress.hasReadFragment(id)) {
+                mask |= 1 << index;
+            }
+            index++;
+        }
+        return mask;
+    }
+
+    /**
+     * 玩家读了一段残片（v3.2.0）。由 {@code FragmentReadPacket} 调用。
+     *
+     * <p>校验 ID 确实已注册：否则一个改过的客户端可以把任意字符串塞进存档。
+     * 这不影响安全（只是文本），但会让档案里出现无法渲染的条目。
+     */
+    public static void onFragmentRead(ServerPlayer player, String fragmentId) {
+        if (player == null || fragmentId == null || fragmentId.isBlank()) {
+            return;
+        }
+        if (!com.clion.echoesofoblivion.item.ModItems.fragments().containsKey(fragmentId)) {
+            return;
+        }
+        PlayerMemoryData data = PlayerMemoryData.get(player.serverLevel());
+        PlayerProgress progress = data.progressOf(player);
+        if (progress.markFragmentRead(fragmentId)) {
+            data.markDirty();
+            // 只回推掩码，不重推整个进度：读残片不改变记忆进度。
+            ModNetwork.sendToPlayer(
+                new com.clion.echoesofoblivion.network.packets.FragmentSyncPacket(
+                    fragmentMask(progress)), player);
+        }
     }
 
     /**

@@ -232,5 +232,16 @@
   "block.echoesofoblivion.apparatus_core.activated": "%s chunků utichlo.",
   "block.echoesofoblivion.apparatus_core.done": "Proto ho postavili.",
   "block.echoesofoblivion.apparatus_core.already": "Tato země už byla tichá.",
-  "block.echoesofoblivion.fragment_niche.silenced": "Výklenek je prázdný. Už se tu nic neuchovává."
+  "block.echoesofoblivion.fragment_niche.silenced": "Výklenek je prázdný. Už se tu nic neuchovává.",
+  "message.echoesofoblivion.reckoning.tally": "Zkaženo: %s. Umlčeno: %s.",
+  "message.echoesofoblivion.reckoning.closing.silence": "Většina toho je teď tichá. Ticho neví, že to byla volba.",
+  "message.echoesofoblivion.reckoning.closing.infection": "Většina toho je stále brána. Nikdy jste nezvolili jinak.",
+  "message.echoesofoblivion.balance.silence_leads": "Ticho ho má nyní více než zkáza.",
+  "message.echoesofoblivion.balance.infection_leads": "Zkáza ho má nyní více než ticho.",
+  "message.echoesofoblivion.balance.contested": "Ani jedna ze dvou nepřítomností nevítězí. Obě stále rostou.",
+  "screen.echoesofoblivion.archive": "Archiv",
+  "screen.echoesofoblivion.archive.progress": "%s z %s přečteno",
+  "screen.echoesofoblivion.archive.unread": "Nepřečteno.",
+  "screen.echoesofoblivion.archive.hint": "Kliknutím na název si jej přečtete znovu. TAB vás vrátí do Kodexu vzpomínek.",
+  "screen.echoesofoblivion.codex.tab_hint": "TAB: Archiv"
 }

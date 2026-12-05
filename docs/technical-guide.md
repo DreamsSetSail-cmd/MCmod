@@ -80,7 +80,7 @@ org.gradle.caching=false                            # 见下
 │   │   ├── PlayerMemoryData.java     SavedData：按 UUID 分桶的进度容器
 │   │   └── PlayerProgress.java       单玩家进度 + 侵蚀值 + forget()（焚烧用）
 │   ├── network/
-│   │   ├── ModNetwork.java           ChannelBuilder + 12 个包的注册
+│   │   ├── ModNetwork.java           ChannelBuilder + 14 个包的注册
 │   │   └── packets/                  9 个 CustomPacketPayload
 │   ├── server/
 │   │   ├── ServerPacketHandler.java  水晶交互判定 + 进度同步
@@ -92,6 +92,7 @@ org.gradle.caching=false                            # 见下
 │   │   ├── ModWorldGen.java          ResourceKey + 自定义 Feature 注册
 │   │   ├── RealityData.java          镜像区块的 SavedData
 │   │   ├── SilenceData.java           静默区块的 SavedData（v2.6.0，不可撤回）
+│   │   ├── WorldBalance.java          两场缺席的版图判定（v3.2.0，纯函数分类）
 │   │   ├── CorridorTeleportHelper.java 双向传送与落点铺设
 │   │   ├── Rituals.java              三种仪式的效果实现
 │   │   ├── RuinPileFeature.java      废墟地物
@@ -130,7 +131,7 @@ org.gradle.caching=false                            # 见下
 **实体属性**用 `@Mod.EventBusSubscriber(bus = MOD)` 自动挂载，
 **不要**再在主类里手动 `modBus.addListener(ModEntities::registerAttributes)`——那会双重注册。
 
-### 3.2 网络层（12 个包，id 0~11）
+### 3.2 网络层（14 个包，id 0~13）
 
 ```java
 public static final SimpleChannel CHANNEL = ChannelBuilder
@@ -695,6 +696,74 @@ reality.removeChunks(added);
 协议版本因此从 2 升到 **3**——旧客户端连不上是对的，少了这个包它会继续播放回声。
 
 ---
+### 3.14 v3.2.0：两场缺席与残片档案
+
+#### 把「世界状态」做成纯函数
+
+整个 3.x 的机制里只有一段逻辑**必须绝对正确**：把两个区块计数分类成主导权。
+读错世界状态只是显示错，而分类错会让玩家拿到错的结局。
+
+所以它是纯函数，且被逐个边界覆盖：
+
+```java
+public static Dominance classify(int infected, int silenced)
+```
+
+`snapshot(level)` 负责取数据，`classify` 负责判断。测试只调后者，
+因此不需要构造一个被感染了 500 个区块的世界。
+
+**为什么要有 `MIN_TERRITORY`**：静默区一激活就是约 28 个区块，而感染是慢慢爬的。
+不设下限，第一台仪器会立刻让世界「静默主导」——而那时玩家其实什么都还没选。
+下限是 24，正好卡在一次激活之下。
+
+**为什么 `CONTESTED` 不能被硬归边**：40%~60% 之间两边都在长，谁也不让谁。
+把它归到某一边，等于替玩家宣布了一个他还没做出的决定。
+
+#### 结局快照必须在 Boss 倒下的那一刻
+
+```java
+WorldBalance.Snapshot balance = WorldBalance.snapshot(level);  // Reckoning.begin 里
+```
+
+清点是分步执行的，走完要好几十秒。如果在那之后才取世界状态，
+玩家可以在清点期间跑去激活一台仪器来改结局——这一版就会从
+「你做过什么」变成「你最后做了什么」。
+
+#### 已读残片为什么用位掩码
+
+13 段残片，固定的一小组：
+
+| 方案 | 评价 |
+| --- | --- |
+| 字符串列表 | 载荷更大，且需要处理「部分同步」的中间态 |
+| **int 位掩码** | 最小载荷；天然是**完整状态**，重复/乱序/并发都无害 |
+
+代价是**位序必须两端一致**。位序取 `ModItems.fragments()` 的迭代顺序
+（一个 `LinkedHashMap`，注册顺序），服务端编码、客户端解码都走它。
+
+这个约定不会自己报错：两端顺序一旦不一致，档案只会静默显示错误的已读状态。
+因此有 `fragmentMaskMatchesRegistryOrder` 这个断言——它检查第 0 段落在第 0 位、
+最后一段落在最高位、重复读不改变掩码。
+
+#### 档案为什么放在自绘界面里，用 TAB 而不是按钮
+
+`MemoryCodexScreen` 是**纯自绘**的：它不调用 `super.render`，
+因此原版的 `Button` 根本不会被画出来。加按钮需要重做渲染骨架。
+
+一个按键能达到同样效果，且不破坏既有版面。TAB 在主提示**上方**单独一行，
+因为主提示在某些语言里很长，挤一起会重叠。
+
+#### 「读过」与「拥有」
+
+档案记录的是「读过」，不是「拥有」。这不是实现方便，是设计：
+
+- 残片可以被丢进箱子；
+- 静默区里的龛会拒绝发放（v2.6.0）；
+- 而「读过」不可逆。
+
+一个文明留下的记录，其意义从来不在纸张上。
+
+---
 ## 4. 渲染实现（Forge 1.20.6 的特殊情况）
 
 ### 4.1 GUI 覆层体系已被移除
@@ -935,7 +1004,7 @@ javap -classpath <forge jar> net.minecraft.world.level.block.state.BlockBehaviou
 | `gradlew compileJava` | 编译正确性 | ~20s |
 | `python tools/check_lang.py` | 21 个语言文件的一致性 + **漏译检测** | ~1s |
 | `gradlew build` | 编译 + 打包（含 datagen 产物） | ~1min |
-| `gradlew runGameTestServer` | 服务端逻辑（13 项断言） | ~3min |
+| `gradlew runGameTestServer` | 服务端逻辑（15 项断言） | ~3min |
 | `gradlew runData` | datagen provider 输出 | ~2min |
 | `gradlew runServer` | 数据包加载、维度注册 | ~2min |
 | `gradlew runClient` | 资源解析、渲染路径、音效 | ~5min |
@@ -1082,6 +1151,34 @@ ModLoadingContext.get().registerConfig(CLIENT, Config.CLIENT_SPEC);   // 49
 `memory_scroll` 已实现为记忆图鉴界面（`MemoryCodexScreen`），
 支持阅读已见证的记忆、查看划掉的条目与侵蚀状态。
 
+### 9.7 大多数语言把 corruption 与 infection 合并成了一个词
+
+英文里这是**两个不同的机制**：
+
+| 概念 | 含义 | 示例键 |
+| --- | --- | --- |
+| `corruption` | 玩家身上的侵蚀值 0~100 | `memory_vial.desc`：Relieves %s corruption |
+| `infected` / `infection` | 镜像区块的地块状态 | `boss.need_infected`：This place is not yet infected |
+
+而 21 个语言里，**只有 ru / uk 严格区分**（порча / заражено、псування / заражене）。
+其余多数语言在两条线上用了同一个词根：
+
+- `de_de`：Verderbnis / verderbt
+- `ja_jp`：穢れ / 穢れて
+- `ko_kr`：오염
+- `fr_fr`：corruption / corrompu
+- `es_es`：corrupción / corrompido
+
+**这不是 v3.2.0 引入的**，而是从 v1.x 起逐步固化的历史译法。v3.2.0 的
+`reckoning.tally` 沿用了各语言**既有的主导用词**，因此新键在每种语言内部是自洽的。
+
+**如果要修**：需要为每个语言引入一对区分词（例如日语「穢れ」保留给侵蚀值，
+地块状态改用「汚染」），并**同时**改动所有既有键，否则会造成新旧不一致。
+这是一次独立的本地化工程，应当与内容版本分开做。
+
+**已经记录在案**，而不是假装不存在：玩家在 v3.2.0 的清点里看到「已感染 / 已静默」
+两个数字时，如果他的语言共用了一个词，他会把感染理解成另一种侵蚀——
+语义上不算错（两者确实相关），但模糊了「地块」与「自身」的区别。
 ### 9.6 残片龛的发放依赖背包状态
 
 `FragmentNicheBlock.takeNextFragment()` 靠**遍历背包**判断玩家还没有哪一段。

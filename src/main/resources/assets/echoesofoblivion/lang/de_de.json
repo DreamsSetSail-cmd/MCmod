@@ -232,5 +232,16 @@
   "block.echoesofoblivion.apparatus_core.activated": "%s Chunks wurden still.",
   "block.echoesofoblivion.apparatus_core.done": "Dafür haben sie es gebaut.",
   "block.echoesofoblivion.apparatus_core.already": "Dieser Boden war schon still.",
-  "block.echoesofoblivion.fragment_niche.silenced": "Die Nische ist leer. Hier wird nichts mehr aufbewahrt."
+  "block.echoesofoblivion.fragment_niche.silenced": "Die Nische ist leer. Hier wird nichts mehr aufbewahrt.",
+  "message.echoesofoblivion.reckoning.tally": "Verderbt: %s. Verstummt: %s.",
+  "message.echoesofoblivion.reckoning.closing.silence": "Das meiste davon ist jetzt still. Die Stille weiß nicht, dass es eine Entscheidung war.",
+  "message.echoesofoblivion.reckoning.closing.infection": "Das meiste davon wird noch immer genommen. Du hast nie etwas anderes gewählt.",
+  "message.echoesofoblivion.balance.silence_leads": "Die Stille hat jetzt mehr davon als die Verderbnis.",
+  "message.echoesofoblivion.balance.infection_leads": "Die Verderbnis hat jetzt mehr davon als die Stille.",
+  "message.echoesofoblivion.balance.contested": "Keine der beiden Abwesenheiten gewinnt. Beide wachsen noch.",
+  "screen.echoesofoblivion.archive": "Archiv",
+  "screen.echoesofoblivion.archive.progress": "%s von %s gelesen",
+  "screen.echoesofoblivion.archive.unread": "Nicht gelesen.",
+  "screen.echoesofoblivion.archive.hint": "Klicke auf einen Titel, um ihn erneut zu lesen. TAB führt zurück zum Erinnerungskodex.",
+  "screen.echoesofoblivion.codex.tab_hint": "TAB: Archiv"
 }

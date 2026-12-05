@@ -137,6 +137,12 @@ public class CorruptionEventHandler {
         // 挂在同一个每秒 tick 上，不新增调度点。
         ChoirBleed.tick(player);
 
+        // v3.2.0：两场缺席。主导权改变时留一句记述（只在真的切换时，且冷却很长）。
+        // 与合唱渗出同理：挂在既有的每秒 tick 上，不新增调度点。
+        if (level.dimension().equals(net.minecraft.world.level.Level.OVERWORLD)) {
+            com.clion.echoesofoblivion.world.WorldBalance.tickNarration(level, player);
+        }
+
         // v2.5.0：推进终局清点的步骤队列（没有进行中的清点时立即返回）。
         Reckoning.tick(player);
 

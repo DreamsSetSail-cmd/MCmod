@@ -232,5 +232,16 @@
   "block.echoesofoblivion.apparatus_core.activated": "%s chunks went quiet.",
   "block.echoesofoblivion.apparatus_core.done": "That is what they built it for.",
   "block.echoesofoblivion.apparatus_core.already": "This ground was already quiet.",
-  "block.echoesofoblivion.fragment_niche.silenced": "The niche is empty. Nothing is kept here any more."
+  "block.echoesofoblivion.fragment_niche.silenced": "The niche is empty. Nothing is kept here any more.",
+  "message.echoesofoblivion.reckoning.tally": "Infected: %s. Silent: %s.",
+  "message.echoesofoblivion.reckoning.closing.silence": "Most of it is quiet now. The quiet does not know that it was a choice.",
+  "message.echoesofoblivion.reckoning.closing.infection": "Most of it is still being taken. You never chose otherwise.",
+  "message.echoesofoblivion.balance.silence_leads": "The silence has more of it now than the infection does.",
+  "message.echoesofoblivion.balance.infection_leads": "The infection has more of it now than the silence does.",
+  "message.echoesofoblivion.balance.contested": "Neither absence is winning. Both are still growing.",
+  "screen.echoesofoblivion.archive": "Archive",
+  "screen.echoesofoblivion.archive.progress": "%s of %s read",
+  "screen.echoesofoblivion.archive.unread": "Not read.",
+  "screen.echoesofoblivion.archive.hint": "Click a title to read it again. TAB returns to the codex.",
+  "screen.echoesofoblivion.codex.tab_hint": "TAB: archive"
 }

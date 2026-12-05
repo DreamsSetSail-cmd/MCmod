@@ -11,6 +11,7 @@ import com.clion.echoesofoblivion.server.NameSteleObservation;
 import com.clion.echoesofoblivion.server.Reckoning;
 import com.clion.echoesofoblivion.world.RealityData;
 import com.clion.echoesofoblivion.world.SilenceData;
+import com.clion.echoesofoblivion.world.WorldBalance;
 import com.clion.echoesofoblivion.item.LoreFragmentItem;
 import com.clion.echoesofoblivion.item.ModItems;
 import net.minecraft.core.BlockPos;
@@ -493,6 +494,120 @@ public final class BossGameTests {
 
         // 清理，避免污染后续测试（静默区是真实世界数据）
         reality.removeChunks(added);
+
+        helper.succeed();
+    }
+    /**
+     * v3.2.0：世界版图的分类规则。
+     *
+     * <p>这是整个「两场缺席」机制里**唯一需要绝对正确**的一段逻辑：
+     * 读错世界状态只是显示错，而分类错会让玩家拿到错的结局。
+     * 因此它被写成纯函数，并被逐个边界覆盖。
+     */
+    @GameTest(template = "echoesofoblivion:empty")
+    public static void worldBalanceClassifies(GameTestHelper helper) {
+        if (!WorldBalance.ruleIsSane()) {
+            helper.fail("版图规则的常量不自洽（阈值/比例/冷却必须为正且比例在 (0.5,1)）");
+            return;
+        }
+
+        int min = WorldBalance.MIN_TERRITORY;
+
+        // 两边都没成气候 → NONE（这是「第一台仪器不该立刻改变世界判定」的保证）
+        if (WorldBalance.classify(0, 0) != WorldBalance.Dominance.NONE) {
+            helper.fail("classify(0,0) 应为 NONE");
+            return;
+        }
+        if (WorldBalance.classify(min - 1, min - 1) != WorldBalance.Dominance.NONE) {
+            helper.fail("两边都低于阈值时应为 NONE");
+            return;
+        }
+
+        // 一边压倒性 → 对应主导
+        if (WorldBalance.classify(500, 10) != WorldBalance.Dominance.INFECTION) {
+            helper.fail("classify(500,10) 应为 INFECTION，实际 "
+                + WorldBalance.classify(500, 10));
+            return;
+        }
+        if (WorldBalance.classify(10, 500) != WorldBalance.Dominance.SILENCE) {
+            helper.fail("classify(10,500) 应为 SILENCE，实际 "
+                + WorldBalance.classify(10, 500));
+            return;
+        }
+
+        // 势均力敌 → CONTESTED（不能被硬归到某一边）
+        if (WorldBalance.classify(100, 100) != WorldBalance.Dominance.CONTESTED) {
+            helper.fail("classify(100,100) 应为 CONTESTED，实际 "
+                + WorldBalance.classify(100, 100));
+            return;
+        }
+
+        // 只有一边有领土、且已过阈值 → 该边主导
+        if (WorldBalance.classify(min + 5, 0) != WorldBalance.Dominance.INFECTION) {
+            helper.fail("只有感染且过阈值时应为 INFECTION");
+            return;
+        }
+        if (WorldBalance.classify(0, min + 5) != WorldBalance.Dominance.SILENCE) {
+            helper.fail("只有静默且过阈值时应为 SILENCE");
+            return;
+        }
+
+        helper.succeed();
+    }
+
+    /**
+     * v3.2.0：已读残片的位掩码必须与注册顺序一致。
+     *
+     * <p>掩码的位序由 {@code ModItems.fragments()} 的迭代顺序决定，
+     * 服务端编码、客户端解码都依赖它。**顺序一旦在两端不一致，
+     * 档案会显示错误的已读状态**——而且不会报错，只会静默错位。
+     */
+    @GameTest(template = "echoesofoblivion:empty")
+    public static void fragmentMaskMatchesRegistryOrder(GameTestHelper helper) {
+        var ids = new java.util.ArrayList<>(ModItems.fragments().keySet());
+        if (ids.isEmpty()) {
+            helper.fail("残片注册表为空");
+            return;
+        }
+
+        PlayerProgress progress = new PlayerProgress();
+        // 空进度 → 掩码为 0
+        if (com.clion.echoesofoblivion.server.ServerPacketHandler.fragmentMask(progress) != 0) {
+            helper.fail("未读任何残片时掩码应为 0");
+            return;
+        }
+
+        // 读第 0 段 → 第 0 位
+        progress.markFragmentRead(ids.get(0));
+        int mask = com.clion.echoesofoblivion.server.ServerPacketHandler.fragmentMask(progress);
+        if ((mask & 1) == 0) {
+            helper.fail("读第 0 段后第 0 位应为 1，实际掩码 " + mask);
+            return;
+        }
+        if (Integer.bitCount(mask) != 1) {
+            helper.fail("只读 1 段时应有 1 位被置位，实际 " + Integer.bitCount(mask));
+            return;
+        }
+
+        // 读最后一段 → 对应最高位
+        int lastIndex = ids.size() - 1;
+        progress.markFragmentRead(ids.get(lastIndex));
+        mask = com.clion.echoesofoblivion.server.ServerPacketHandler.fragmentMask(progress);
+        if ((mask & (1 << lastIndex)) == 0) {
+            helper.fail("读最后一段（索引 " + lastIndex + "）后对应位未置位，掩码 " + mask);
+            return;
+        }
+        if (Integer.bitCount(mask) != 2) {
+            helper.fail("应恰好 2 位被置位，实际 " + Integer.bitCount(mask));
+            return;
+        }
+
+        // 重复读不改变掩码
+        progress.markFragmentRead(ids.get(0));
+        if (com.clion.echoesofoblivion.server.ServerPacketHandler.fragmentMask(progress) != mask) {
+            helper.fail("重复读同一段不应改变掩码");
+            return;
+        }
 
         helper.succeed();
     }

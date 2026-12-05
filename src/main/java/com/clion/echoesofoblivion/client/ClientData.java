@@ -34,6 +34,8 @@ public final class ClientData {
     private static final Set<Long> infectedChunks = new HashSet<>();
     /** v2.6.0：静默区块。与感染区块是两套互斥的状态——静默优先。 */
     private static final Set<Long> silencedChunks = new HashSet<>();
+    /** v3.2.0：已读残片的位掩码（位序 = ModItems.fragments() 的迭代顺序）。 */
+    private static int fragmentMask;
     private static Set<String> clues = Set.of();
 
     private ClientData() {
@@ -157,6 +159,28 @@ public final class ClientData {
     public static void clearSilencedChunks() {
         silencedChunks.clear();
     }
+    // ---------------------------------------------------------------- 残片档案（v3.2.0）
+
+    public static void setFragmentMask(int mask) {
+        fragmentMask = mask;
+    }
+
+    public static int getFragmentMask() {
+        return fragmentMask;
+    }
+
+    /** 第 {@code index} 段（按 ModItems.fragments() 顺序）是否读过。 */
+    public static boolean hasReadFragment(int index) {
+        if (index < 0 || index >= 32) {
+            return false;
+        }
+        return (fragmentMask & (1 << index)) != 0;
+    }
+
+    /** 已读数量，供档案界面显示进度。 */
+    public static int readFragmentCount() {
+        return Integer.bitCount(fragmentMask);
+    }
     // ---------------------------------------------------------------- Boss（阶段 6）
 
     public static void setBossPhase(int phase) {
@@ -193,6 +217,7 @@ public final class ClientData {
         clues = Set.of();
         infectedChunks.clear();
         silencedChunks.clear();
+        fragmentMask = 0;
         realityPhase = 0;
         bossPhase = -1;
         bossStability = 0.0f;

@@ -232,5 +232,16 @@
   "block.echoesofoblivion.apparatus_core.activated": "%s chunks se sont tus.",
   "block.echoesofoblivion.apparatus_core.done": "C'est pour cela qu'ils l'ont construit.",
   "block.echoesofoblivion.apparatus_core.already": "Ce sol était déjà silencieux.",
-  "block.echoesofoblivion.fragment_niche.silenced": "La niche est vide. Rien n'est plus conservé ici."
+  "block.echoesofoblivion.fragment_niche.silenced": "La niche est vide. Rien n'est plus conservé ici.",
+  "message.echoesofoblivion.reckoning.tally": "Corrompu : %s. Silencieux : %s.",
+  "message.echoesofoblivion.reckoning.closing.silence": "La plus grande partie de tout cela est silencieuse à présent. Le silence ignore que ce fut un choix.",
+  "message.echoesofoblivion.reckoning.closing.infection": "La plus grande partie de tout cela continue d'être prise. Vous n'avez jamais choisi autrement.",
+  "message.echoesofoblivion.balance.silence_leads": "Le silence en a désormais plus que la corruption.",
+  "message.echoesofoblivion.balance.infection_leads": "La corruption en a désormais plus que le silence.",
+  "message.echoesofoblivion.balance.contested": "Aucune des deux absences ne gagne. Les deux grandissent encore.",
+  "screen.echoesofoblivion.archive": "Archives",
+  "screen.echoesofoblivion.archive.progress": "%s sur %s lus",
+  "screen.echoesofoblivion.archive.unread": "Non lu.",
+  "screen.echoesofoblivion.archive.hint": "Cliquez sur un titre pour le relire. TAB revient au Codex de mémoire.",
+  "screen.echoesofoblivion.codex.tab_hint": "TAB : Archives"
 }

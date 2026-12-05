@@ -232,5 +232,16 @@
   "block.echoesofoblivion.apparatus_core.activated": "%s chunkar blev tysta.",
   "block.echoesofoblivion.apparatus_core.done": "Det är därför de byggde den.",
   "block.echoesofoblivion.apparatus_core.already": "Denna mark var redan tyst.",
-  "block.echoesofoblivion.fragment_niche.silenced": "Nischen är tom. Ingenting förvaras här längre."
+  "block.echoesofoblivion.fragment_niche.silenced": "Nischen är tom. Ingenting förvaras här längre.",
+  "message.echoesofoblivion.reckoning.tally": "Fördärvat: %s. Tystat: %s.",
+  "message.echoesofoblivion.reckoning.closing.silence": "Det mesta av det är tyst nu. Tystnaden vet inte att det var ett val.",
+  "message.echoesofoblivion.reckoning.closing.infection": "Det mesta av det tas fortfarande. Du valde aldrig något annat.",
+  "message.echoesofoblivion.balance.silence_leads": "Tystnaden har nu mer av det än fördärvet.",
+  "message.echoesofoblivion.balance.infection_leads": "Fördärvet har nu mer av det än tystnaden.",
+  "message.echoesofoblivion.balance.contested": "Ingen av frånvarorna vinner. Båda växer ännu.",
+  "screen.echoesofoblivion.archive": "Arkiv",
+  "screen.echoesofoblivion.archive.progress": "%s av %s lästa",
+  "screen.echoesofoblivion.archive.unread": "Inte läst.",
+  "screen.echoesofoblivion.archive.hint": "Klicka på en titel för att läsa den igen. TAB återvänder till Minnescodex.",
+  "screen.echoesofoblivion.codex.tab_hint": "TAB: Arkiv"
 }

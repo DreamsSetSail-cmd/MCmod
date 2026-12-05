@@ -232,5 +232,16 @@
   "block.echoesofoblivion.apparatus_core.activated": "%s chunk sessizleşti.",
   "block.echoesofoblivion.apparatus_core.done": "Onu bunun için yaptılar.",
   "block.echoesofoblivion.apparatus_core.already": "Bu zemin zaten sessizdi.",
-  "block.echoesofoblivion.fragment_niche.silenced": "Niş boş. Burada artık hiçbir şey saklanmıyor."
+  "block.echoesofoblivion.fragment_niche.silenced": "Niş boş. Burada artık hiçbir şey saklanmıyor.",
+  "message.echoesofoblivion.reckoning.tally": "Bozulmuş: %s. Susturulmuş: %s.",
+  "message.echoesofoblivion.reckoning.closing.silence": "Çoğu artık sessiz. Sessizlik bunun bir seçim olduğunu bilmiyor.",
+  "message.echoesofoblivion.reckoning.closing.infection": "Çoğu hâlâ alınıyor. Başka türlü seçmedin.",
+  "message.echoesofoblivion.balance.silence_leads": "Sessizlik artık onun bozulmadan daha büyük bir kısmını kaplıyor.",
+  "message.echoesofoblivion.balance.infection_leads": "Bozulma artık onun sessizlikten daha büyük bir kısmını kaplıyor.",
+  "message.echoesofoblivion.balance.contested": "İki yokluktan hiçbiri kazanmıyor. İkisi de hâlâ büyüyor.",
+  "screen.echoesofoblivion.archive": "Arşiv",
+  "screen.echoesofoblivion.archive.progress": "%s / %s okundu",
+  "screen.echoesofoblivion.archive.unread": "Okunmadı.",
+  "screen.echoesofoblivion.archive.hint": "Bir başlığa tıklayarak yeniden okuyabilirsin. TAB, Anı Kodeksi'ne döner.",
+  "screen.echoesofoblivion.codex.tab_hint": "TAB: Arşiv"
 }

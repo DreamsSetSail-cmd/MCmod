@@ -232,5 +232,16 @@
   "block.echoesofoblivion.apparatus_core.activated": "%s chunker ble stille.",
   "block.echoesofoblivion.apparatus_core.done": "Det er derfor de bygde det.",
   "block.echoesofoblivion.apparatus_core.already": "Denne grunnen var allerede stille.",
-  "block.echoesofoblivion.fragment_niche.silenced": "Nisjen er tom. Ingenting oppbevares her lenger."
+  "block.echoesofoblivion.fragment_niche.silenced": "Nisjen er tom. Ingenting oppbevares her lenger.",
+  "message.echoesofoblivion.reckoning.tally": "Fordervet: %s. Stilnet: %s.",
+  "message.echoesofoblivion.reckoning.closing.silence": "Det meste av det er stille nå. Stillheten vet ikke at det var et valg.",
+  "message.echoesofoblivion.reckoning.closing.infection": "Det meste av det blir fortsatt tatt. Du valgte aldri noe annet.",
+  "message.echoesofoblivion.balance.silence_leads": "Stillheten har nå mer av det enn fordervet.",
+  "message.echoesofoblivion.balance.infection_leads": "Fordervet har nå mer av det enn stillheten.",
+  "message.echoesofoblivion.balance.contested": "Intet av de to fraværene vinner. Begge vokser fortsatt.",
+  "screen.echoesofoblivion.archive": "Arkiv",
+  "screen.echoesofoblivion.archive.progress": "%s av %s lest",
+  "screen.echoesofoblivion.archive.unread": "Ikke lest.",
+  "screen.echoesofoblivion.archive.hint": "Klikk på en tittel for å lese den igjen. TAB går tilbake til Minnekodeksen.",
+  "screen.echoesofoblivion.codex.tab_hint": "TAB: Arkiv"
 }

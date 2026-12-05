@@ -105,6 +105,13 @@ public class LoreFragmentItem extends Item {
             // 打开阅读界面。延迟一 tick 打开，避免与物品使用动画抢输入。
             com.clion.echoesofoblivion.client.ClientPacketHandler.openFragment(
                 titleKey(), textKey(), kind().id());
+            // v3.2.0：同时上报「这段读过了」，供档案图鉴使用。
+            //
+            // 放在客户端而不是服务端的 use()：服务端的 use() 在创造模式、
+            // 副手、以及某些事件顺序下并不总是被调用，而「玩家看到了正文」
+            // 这件事只有客户端确定知道。
+            com.clion.echoesofoblivion.network.ModNetwork.sendToServer(
+                new com.clion.echoesofoblivion.network.packets.FragmentReadPacket(fragmentId()));
         }
         return InteractionResultHolder.success(stack);
     }

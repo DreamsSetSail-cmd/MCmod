@@ -232,5 +232,16 @@
   "block.echoesofoblivion.apparatus_core.activated": "%s chunks quedaron en silencio.",
   "block.echoesofoblivion.apparatus_core.done": "Para eso lo construyeron.",
   "block.echoesofoblivion.apparatus_core.already": "Este suelo ya estaba en silencio.",
-  "block.echoesofoblivion.fragment_niche.silenced": "El nicho está vacío. Aquí ya no se guarda nada."
+  "block.echoesofoblivion.fragment_niche.silenced": "El nicho está vacío. Aquí ya no se guarda nada.",
+  "message.echoesofoblivion.reckoning.tally": "Corrompido: %s. Silenciado: %s.",
+  "message.echoesofoblivion.reckoning.closing.silence": "La mayor parte está en silencio ahora. El silencio no sabe que fue una elección.",
+  "message.echoesofoblivion.reckoning.closing.infection": "La mayor parte todavía está siendo tomada. Nunca elegiste otra cosa.",
+  "message.echoesofoblivion.balance.silence_leads": "El silencio tiene ahora más de ello que la corrupción.",
+  "message.echoesofoblivion.balance.infection_leads": "La corrupción tiene ahora más de ello que el silencio.",
+  "message.echoesofoblivion.balance.contested": "Ninguna de las dos ausencias está ganando. Ambas siguen creciendo.",
+  "screen.echoesofoblivion.archive": "Archivo",
+  "screen.echoesofoblivion.archive.progress": "%s de %s leídos",
+  "screen.echoesofoblivion.archive.unread": "Sin leer.",
+  "screen.echoesofoblivion.archive.hint": "Presiona un título para volver a leerlo. TAB regresa al Códice de la memoria.",
+  "screen.echoesofoblivion.codex.tab_hint": "TAB: Archivo"
 }

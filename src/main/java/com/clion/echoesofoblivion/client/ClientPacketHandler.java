@@ -63,6 +63,10 @@ public final class ClientPacketHandler {
      *
      * @param add true = 增量追加，false = 全量替换
      */
+    /** 应用已读残片的位掩码（v3.2.0）。 */
+    public static void applyFragmentSync(int mask) {
+        ClientData.setFragmentMask(mask);
+    }
     public static void applySilenceSync(java.util.List<Long> chunks, boolean add) {
         java.util.Set<Long> set = new java.util.HashSet<>(chunks);
         if (add) {

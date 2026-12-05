@@ -38,6 +38,15 @@ public final class PlayerProgress {
     private final List<Integer> order = new ArrayList<>();
 
     private final Set<String> clues = new HashSet<>();
+
+    /**
+     * 已**读过**的残片 ID（v3.2.0，供档案图鉴使用）。
+     *
+     * <p>与「背包里有没有这段残片」是两件事：残片可以被丢进箱子、可以被
+     * 静默区里的龛拒绝发放，而「读过」是不可逆的知识状态。
+     * 档案要列的是**你读过什么**，不是你现在带着什么。
+     */
+    private final Set<String> readFragments = new HashSet<>();
     private int corruption;
 
     /**
@@ -142,6 +151,27 @@ public final class PlayerProgress {
     }
 
     /**
+     * 记下「这段残片读过了」（v3.2.0）。
+     *
+     * @return 是否是新读到的（用于决定要不要提示）
+     */
+    public boolean markFragmentRead(String fragmentId) {
+        return fragmentId != null && readFragments.add(fragmentId);
+    }
+
+    public boolean hasReadFragment(String fragmentId) {
+        return readFragments.contains(fragmentId);
+    }
+
+    /** 只读副本。 */
+    public Set<String> readFragments() {
+        return Set.copyOf(readFragments);
+    }
+
+    public int readFragmentCount() {
+        return readFragments.size();
+    }
+    /**
      * 阶段 3「非线性关联」判定：本条记忆的连接线索是否全部已被收集。
      */
     public boolean isResonant(MemoryEntry entry) {
@@ -197,6 +227,8 @@ public final class PlayerProgress {
         // v2.2.0：见证顺序。单独一个键，老存档没有它也不会出错——
         // load() 会把顺序表留空，而 witnessedBefore() 在信息不足时返回 false。
         tag.putIntArray("witness_order", order.stream().mapToInt(Integer::intValue).toArray());
+        // v3.2.0：已读残片。用逗号分隔的字符串，与 clues 同一套写法。
+        tag.putString("read_fragments", String.join(",", readFragments));
         return tag;
     }
 
@@ -219,6 +251,15 @@ public final class PlayerProgress {
                 progress.order.add(index);
             }
         }
+        String rawFragments = tag.getString("read_fragments");
+        if (!rawFragments.isEmpty()) {
+            for (String id : rawFragments.split(",")) {
+                if (!id.isBlank()) {
+                    progress.readFragments.add(id);
+                }
+            }
+        }
+
         String rawClues = tag.getString("clues");
         if (!rawClues.isEmpty()) {
             for (String clue : rawClues.split(",")) {

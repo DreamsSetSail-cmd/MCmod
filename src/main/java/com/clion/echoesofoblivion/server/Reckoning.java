@@ -5,6 +5,7 @@ import com.clion.echoesofoblivion.memory.MemoryEntry;
 import com.clion.echoesofoblivion.memory.MemoryRegistry;
 import com.clion.echoesofoblivion.network.ModNetwork;
 import com.clion.echoesofoblivion.network.packets.RenderStatePacket;
+import com.clion.echoesofoblivion.world.WorldBalance;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -161,14 +162,32 @@ public final class Reckoning {
             }
         }
 
-        // 4. 收尾：你「再也没有」的东西
-        steps.addLast(new Step(CLOSING_PAUSE, () -> {
-            player.displayClientMessage(
-                Component.translatable("message.echoesofoblivion.reckoning.closing")
-                    .withStyle(ChatFormatting.DARK_GRAY), false);
-        }));
+        // 4. 版图：两种缺席各占了多少
+        //
+        // 世界状态在**聚合体倒下的那一刻**取一次快照，之后不再变化。
+        // 理由：结局应当由玩家把 Boss 打倒时的世界决定，而不是清点走完时。
+        // 否则玩家可以在清点期间跑去激活一台仪器来改结局——那会让这一版
+        // 从「你做过什么」变成「你最后做了什么」。
+        WorldBalance.Snapshot balance = WorldBalance.snapshot(level);
+        steps.addLast(new Step(LINE_INTERVAL, () -> player.displayClientMessage(
+            Component.translatable("message.echoesofoblivion.reckoning.tally",
+                    balance.infected(), balance.silenced())
+                .withStyle(ChatFormatting.DARK_GRAY), false)));
 
-        // 5. 只有走完这段，真理碎片才到手
+        // 5. 收尾：按版图分支的一句话
+        //
+        // 三种状态三种说法，但**都不评价玩家**。它们只描述世界现在的样子。
+        String closingKey = switch (balance.dominance()) {
+            case SILENCE -> "message.echoesofoblivion.reckoning.closing.silence";
+            case INFECTION -> "message.echoesofoblivion.reckoning.closing.infection";
+            // NONE 与 CONTESTED 共用原来那句泛用的收尾：
+            // 「都没成气候」和「势均力敌」在叙事上是同一件事——**还没有结果**。
+            default -> "message.echoesofoblivion.reckoning.closing";
+        };
+        steps.addLast(new Step(CLOSING_PAUSE, () -> player.displayClientMessage(
+            Component.translatable(closingKey).withStyle(ChatFormatting.DARK_GRAY), false)));
+
+        // 6. 只有走完这段，真理碎片才到手
         steps.addLast(new Step(CLOSING_PAUSE, () -> {
             player.getInventory().placeItemBackInInventory(
                 new ItemStack(ModItems.SHARD_OF_TRUTH.get(), 1));

@@ -262,5 +262,6 @@ public class MirrorChunkHandler {
         com.clion.echoesofoblivion.server.NameSteleObservation.forget(event.getEntity().getUUID());
         com.clion.echoesofoblivion.server.ChoirBleed.forget(event.getEntity().getUUID());
         com.clion.echoesofoblivion.server.Reckoning.forget(event.getEntity().getUUID());
+        com.clion.echoesofoblivion.world.WorldBalance.forget(event.getEntity().getUUID());
     }
 }

@@ -232,5 +232,16 @@
   "block.echoesofoblivion.apparatus_core.activated": "%s чанков стихло.",
   "block.echoesofoblivion.apparatus_core.done": "Для этого они его построили.",
   "block.echoesofoblivion.apparatus_core.already": "Эта земля уже была тихой.",
-  "block.echoesofoblivion.fragment_niche.silenced": "Ниша пуста. Здесь больше ничего не хранится."
+  "block.echoesofoblivion.fragment_niche.silenced": "Ниша пуста. Здесь больше ничего не хранится.",
+  "message.echoesofoblivion.reckoning.tally": "Заражено: %s. Заглушено: %s.",
+  "message.echoesofoblivion.reckoning.closing.silence": "Большая часть этого теперь тиха. Тишина не знает, что это был выбор.",
+  "message.echoesofoblivion.reckoning.closing.infection": "Большая часть этого всё ещё забирается. Ты никогда не выбирал иначе.",
+  "message.echoesofoblivion.balance.silence_leads": "У тишины этого теперь больше, чем у порчи.",
+  "message.echoesofoblivion.balance.infection_leads": "У порчи этого теперь больше, чем у тишины.",
+  "message.echoesofoblivion.balance.contested": "Ни одно из двух отсутствий не побеждает. Оба всё ещё растут.",
+  "screen.echoesofoblivion.archive": "Архив",
+  "screen.echoesofoblivion.archive.progress": "%s из %s прочитано",
+  "screen.echoesofoblivion.archive.unread": "Не прочитано.",
+  "screen.echoesofoblivion.archive.hint": "Нажми на заголовок, чтобы прочитать его снова. TAB возвращает в Кодекс воспоминаний.",
+  "screen.echoesofoblivion.codex.tab_hint": "TAB: Архив"
 }

@@ -232,5 +232,16 @@
   "block.echoesofoblivion.apparatus_core.activated": "%s개의 청크가 조용해졌습니다.",
   "block.echoesofoblivion.apparatus_core.done": "그것이 그들이 그것을 만든 이유입니다.",
   "block.echoesofoblivion.apparatus_core.already": "이 땅은 원래 조용했습니다.",
-  "block.echoesofoblivion.fragment_niche.silenced": "벽감은 비어 있습니다. 이제 여기에 아무것도 남지 않습니다."
+  "block.echoesofoblivion.fragment_niche.silenced": "벽감은 비어 있습니다. 이제 여기에 아무것도 남지 않습니다.",
+  "message.echoesofoblivion.reckoning.tally": "오염: %s. 정적: %s.",
+  "message.echoesofoblivion.reckoning.closing.silence": "이제 대부분이 조용하다. 그 고요는 그것이 선택이었다는 것을 모른다.",
+  "message.echoesofoblivion.reckoning.closing.infection": "대부분은 아직 빼앗기고 있다. 당신은 다른 것을 선택한 적이 없다.",
+  "message.echoesofoblivion.balance.silence_leads": "이제 정적이 오염보다 그것을 더 많이 차지하고 있다.",
+  "message.echoesofoblivion.balance.infection_leads": "이제 오염이 정적보다 그것을 더 많이 차지하고 있다.",
+  "message.echoesofoblivion.balance.contested": "두 부재 중 어느 것도 이기고 있지 않다. 둘 다 아직 자라고 있다.",
+  "screen.echoesofoblivion.archive": "기록 보관소",
+  "screen.echoesofoblivion.archive.progress": "%s / %s 읽음",
+  "screen.echoesofoblivion.archive.unread": "읽지 않음.",
+  "screen.echoesofoblivion.archive.hint": "제목을 클릭하면 다시 읽을 수 있습니다. TAB을 누르면 기억 도감으로 돌아갑니다.",
+  "screen.echoesofoblivion.codex.tab_hint": "TAB: 기록 보관소"
 }

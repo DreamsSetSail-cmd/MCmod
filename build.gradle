@@ -9,8 +9,11 @@ plugins {
 }
 
 // 发布用版本号：包含模组版本、目标 MC 版本与加载器，便于玩家辨认该装哪个文件。
-// 产物名形如 echoes-of-oblivion-2.6.0-mc1.20.6-forge.jar
-version = '2.6.0-mc1.20.6-forge'
+// 产物名形如 echoes-of-oblivion-3.2.0-mc1.20.6-forge.jar
+//
+// 三个变量都来自 gradle.properties（见 docs/version-support.md §3）：
+// 移植到别的 Minecraft 版本时只改那里，不改这里。
+version = "${mod_version}-mc${mc_version}-forge"
 group = 'com.clion.echoesofoblivion'
 
 // jar 文件名前缀（默认会取项目名 echoes_of_oblivion，这里改为连字符风格更易读）
@@ -31,7 +34,7 @@ processResources {
 }
 
 minecraft {
-    mappings channel: 'official', version: '1.20.6'
+    mappings channel: 'official', version: "${mc_version}"
 
     runs {
         configureEach {
@@ -64,7 +67,7 @@ repositories {
 }
 
 dependencies {
-    implementation minecraft.dependency('net.minecraftforge:forge:1.20.6-50.2.10')
+    implementation minecraft.dependency("net.minecraftforge:forge:${forge_version}")
 }
 
 tasks.withType(JavaCompile).configureEach {

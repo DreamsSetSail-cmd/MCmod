@@ -232,5 +232,16 @@
   "block.echoesofoblivion.apparatus_core.activated": "%s 個區塊安靜了。",
   "block.echoesofoblivion.apparatus_core.done": "他們造它，就是為了這個。",
   "block.echoesofoblivion.apparatus_core.already": "這片地面本來就安靜著。",
-  "block.echoesofoblivion.fragment_niche.silenced": "龕裡是空的。這裡不再留存任何東西。"
+  "block.echoesofoblivion.fragment_niche.silenced": "龕裡是空的。這裡不再留存任何東西。",
+  "message.echoesofoblivion.reckoning.tally": "已感染：%s。已靜默：%s。",
+  "message.echoesofoblivion.reckoning.closing.silence": "現在它大多是安靜的。而安靜並不知道這曾是一個選擇。",
+  "message.echoesofoblivion.reckoning.closing.infection": "它大多仍在被取走。你從未選擇別的。",
+  "message.echoesofoblivion.balance.silence_leads": "現在佔得更多的是寂靜，而不是感染。",
+  "message.echoesofoblivion.balance.infection_leads": "現在佔得更多的是感染，而不是寂靜。",
+  "message.echoesofoblivion.balance.contested": "兩種缺席誰都沒有贏。兩邊都還在長。",
+  "screen.echoesofoblivion.archive": "檔案",
+  "screen.echoesofoblivion.archive.progress": "已讀 %s / %s",
+  "screen.echoesofoblivion.archive.unread": "未讀。",
+  "screen.echoesofoblivion.archive.hint": "點擊標題可重讀。TAB 返回記憶圖鑑。",
+  "screen.echoesofoblivion.codex.tab_hint": "TAB：檔案"
 }
